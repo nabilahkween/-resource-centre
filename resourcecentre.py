@@ -1,7 +1,17 @@
 # ============================================================
 # Resource Centre System
 # ============================================================
-
+MENU_MIN = 0
+MENU_MAX = 5
+TYPE_CAMERA = 1
+TYPE_LAPTOP = 2
+AVAILABLE = "Yes"
+LOANED = "No"
+'c' = 'cameras'
+'l' = 'laptops'
+'x' = 'choice'
+'t' = 'item_type'
+'d' = 'due_date'
 c = [
     ["C001", "Nikon COOLPIX L32", "Yes", ""],
     ["C002", "Canon PowerShot A4000 IS", "Yes", ""],
@@ -12,7 +22,12 @@ l = [
     ["L002", "ASUS Vivobook", "Yes", ""],
     ["L003", "HP Pavilion Plus 14", "Yes", ""],
 ]
-
+def count_available(items):
+    count = 0
+    for item in items:
+        if item[2] == "Yes":
+            count = count + 1
+    return count
 
 def menu():
     x = -1
@@ -25,6 +40,7 @@ def menu():
         print("3. Loan item")
         print("4. Return item")
         print("0. Quit")
+        print("5. Show how many items are available")
         x = int(input("Enter your choice >"))
         if not 0 <= x <= 5:
             print("Invalid choice, please enter again.\n")
@@ -128,8 +144,12 @@ def go():
                         i[2] = "Yes"
                         i[3] = ""
                         print("Laptop", tag, "returned.")
-            else:
-                print("Invalid item type.")
+                    else:
+                        print("Invalid item type.")
+            # ...in the main loop:
+        elif x == 5:
+            print("Cameras available:", count_available(c))
+            print("Laptops available:", count_available(l))
 
         else:
             print("Invalid choice.")
@@ -137,10 +157,5 @@ def go():
         x = menu()
 
     print("Good bye.")
-
-
-def tag_unused():
-    return "___never___"
-
 
 go()
