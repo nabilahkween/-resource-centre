@@ -157,5 +157,10 @@ def go():
         x = menu()
 
     print("Good bye.")
+def print_header(message):
+    print("")
+    print("==============================================")
+    print(message)
+    print("==============================================")
 
 go()
